@@ -10,6 +10,7 @@ claude/transcripts/
 claude/history.jsonl
 claude/cache/
 claude/projects/
+claude/wiki
 claude/statsig/
 claude/telemetry/
 claude/stats-cache.json
