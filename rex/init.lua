@@ -45,6 +45,7 @@ rex.bind("ctrl+a>c", "pane_close_or_tab") -- :53 bind c kill-pane (last pane clo
 rex.bind("ctrl+a>x", "pane.move", { direction = "down" }) -- :54
 rex.bind("ctrl+a>o", "session.switch") -- :55 bind S choose-session (moved to o, as tmux-sessionx's @sessionx-bind)
 rex.bind("ctrl+a>shift+r", "client.config.reload") -- :58
+rex.bind("ctrl+a>[", "pane.copy_mode.enter") -- :8 bind -T prefix [ copy-mode (same as shift+cmd+c)
 
 -- Repeat mode for tmux `bind -r` (enter with ^a ctrl+r, leave with enter or escape)
 rex.mode("repeat", { exclusive = true })
@@ -235,6 +236,7 @@ local help = {
   { "Float mode", "K / J",                "Shorter / taller" },
   { "Float mode", "c",                    "Center floating window" },
   { "Float mode", "enter / esc",          "Leave float mode" },
+  { "Scroll",     "ctrl+a [",             "Copy mode: scroll and select with the keyboard (same as shift+cmd+c)" },
   { "Other",      "ctrl+a ctrl+a",        "Send ctrl+a to the program" },
   { "Other",      "ctrl+a R",             "Reload Rex config" },
   { "Other",      "ctrl+a ?",             "This list" },
