@@ -205,3 +205,50 @@ rex.bind("float/shift+l", "float_resize", { dw = 0.05 })
 rex.bind("float/shift+k", "float_resize", { dh = -0.05 })
 rex.bind("float/shift+j", "float_resize", { dh = 0.05 })
 rex.bind("float/c", "float_center")
+
+-- Help: ctrl+a ? lists every key above (reference only; update this list when a binding changes)
+local help = {
+  { "Panes",      "ctrl+a v",             "Split right" },
+  { "Panes",      "ctrl+a s",             "Split down" },
+  { "Panes",      "ctrl+a |",             "Split down" },
+  { "Panes",      "ctrl+h / j / k / l",   "Focus pane left / down / up / right" },
+  { "Panes",      "ctrl+a z",             "Zoom pane" },
+  { "Panes",      "ctrl+a x",             "Move pane down" },
+  { "Panes",      "ctrl+a c",             "Close pane (last pane closes the tab)" },
+  { "Panes",      "ctrl+a , / .",         "Resize left / right by 20" },
+  { "Panes",      "ctrl+a - / =",         "Resize down / up by 7" },
+  { "Repeat mode", "ctrl+a ctrl+r",       "Enter repeat mode: , . - = resize again and again" },
+  { "Repeat mode", "enter / esc",         "Leave repeat mode" },
+  { "Tabs",       "ctrl+a ctrl+c",        "New tab" },
+  { "Tabs",       "ctrl+a H / L",         "Previous / next tab" },
+  { "Tabs",       "ctrl+a r",             "Rename tab" },
+  { "Sessions",   "ctrl+a S",             "Change session" },
+  { "Sessions",   "ctrl+a \"",            "Change session" },
+  { "Floating",   "ctrl+a t",             "New floating pane" },
+  { "Floating",   "ctrl+a f",             "Float pane, or put a floating pane back" },
+  { "Floating",   "ctrl+a m",             "Minimize or show the floating window" },
+  { "Floating",   "ctrl+a M",             "Minimize or show all floating windows" },
+  { "Floating",   "ctrl+a F",             "Pick a floating window to show (click it to focus)" },
+  { "Float mode", "ctrl+a g",             "Enter float mode (floating window must have focus)" },
+  { "Float mode", "h / j / k / l",        "Move floating window by 5%" },
+  { "Float mode", "H / L",                "Narrower / wider" },
+  { "Float mode", "K / J",                "Shorter / taller" },
+  { "Float mode", "c",                    "Center floating window" },
+  { "Float mode", "enter / esc",          "Leave float mode" },
+  { "Other",      "ctrl+a ctrl+a",        "Send ctrl+a to the program" },
+  { "Other",      "ctrl+a R",             "Reload Rex config" },
+  { "Other",      "ctrl+a ?",             "This list" },
+}
+
+rex.action{
+  name = "keys_help",
+  title = "Rex Keys (tmux style)…",
+  run = function(ctx)
+    local items = {}
+    for i, h in ipairs(help) do
+      items[i] = { id = tostring(i), title = h[2] .. "    " .. h[3], subtitle = h[1] }
+    end
+    rex.ui.pick{ title = "Rex keys (tmux style)", placeholder = "Filter keys", items = items }
+  end,
+}
+rex.bind("ctrl+a>shift+/", "keys_help")
