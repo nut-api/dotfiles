@@ -118,7 +118,7 @@ rex.action{
         if x.window_id == view.active_window_id then w = x end
       end
     end
-    local items, blocks, home = {}, {}, os.getenv("HOME")
+    local items, home = {}, os.getenv("HOME")
     for _, l in ipairs(w and w.layers or {}) do
       if l.kind == "floating" and l.blocks and l.blocks[1] then
         local name, dir = l.blocks[1].label or "pane", ""
@@ -127,7 +127,6 @@ rex.action{
           name = p.foreground.name or name
           dir = (p.foreground.cwd or ""):gsub("^" .. home:gsub("%p", "%%%0"), "~")
         end
-        blocks[l.layer_id] = l.blocks[1].block_id
         items[#items + 1] = {
           id = l.layer_id,
           title = #items + 1 .. ". " .. name,
@@ -138,12 +137,9 @@ rex.action{
     if #items == 0 then error("No floating windows in this tab", 0) end
     local id = rex.ui.pick{ title = "Floating windows", placeholder = "Filter", items = items }
     if id == nil then return end
+    -- Shows the window. The app may keep keyboard focus on the old pane (it ignores focus set from Lua,
+    -- and client calls fail after rex.ui.pick), so click the window to type in it.
     local _, err = rex.session.set_layer_state{ layer_id = id, state = "normal", focus = true }
     if err then error(err, 0) end
-    -- The palette hands focus back to the old pane when it closes, so focus the floating pane again after it has.
-    local sid, blk = ctx.session_id, blocks[id]
-    rex.after(0.3, function()
-      rex.session.focus_block{ session_id = sid, block_id = blk }
-    end)
   end,
 }
