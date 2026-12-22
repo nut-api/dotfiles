@@ -143,3 +143,65 @@ rex.action{
     if err then error(err, 0) end
   end,
 }
+
+-- Float mode: move and resize the focused floating window (ctrl+a g, then h/j/k/l, shift+h/j/k/l, c; enter or esc leaves)
+local function floating_layer(ctx)
+  local _, layer = find_block(rex.session.view{}, ctx.block_id)
+  if not layer or layer.kind ~= "floating" then error("Focus a floating window first", 0) end
+  return layer
+end
+
+local function set_bounds(layer, x, y, w, h)
+  w = math.max(0.1, math.min(w, 1))
+  h = math.max(0.1, math.min(h, 1))
+  x = math.max(0, math.min(x, 1 - w))
+  y = math.max(0, math.min(y, 1 - h))
+  local _, err = rex.session.resize_layer{ layer_id = layer.layer_id, bounds = { x, y, w, h } }
+  if err then error(err, 0) end
+end
+
+rex.action{
+  name = "float_move",
+  title = "Move Floating Window",
+  args = { dx = "number?", dy = "number?" },
+  run = function(ctx, args)
+    local l = floating_layer(ctx)
+    local b = l.bounds
+    set_bounds(l, b[1] + (args.dx or 0), b[2] + (args.dy or 0), b[3], b[4])
+  end,
+}
+
+rex.action{
+  name = "float_resize",
+  title = "Resize Floating Window",
+  args = { dw = "number?", dh = "number?" },
+  run = function(ctx, args)
+    local l = floating_layer(ctx)
+    local b = l.bounds
+    set_bounds(l, b[1], b[2], b[3] + (args.dw or 0), b[4] + (args.dh or 0))
+  end,
+}
+
+rex.action{
+  name = "float_center",
+  title = "Center Floating Window",
+  run = function(ctx)
+    local l = floating_layer(ctx)
+    local b = l.bounds
+    set_bounds(l, (1 - b[3]) / 2, (1 - b[4]) / 2, b[3], b[4])
+  end,
+}
+
+rex.mode("float", { exclusive = true })
+rex.bind("ctrl+a>g", "client.mode.enter", { name = "float" })
+rex.bind("float/enter", "client.mode.exit")
+rex.bind("float/escape", "client.mode.exit")
+rex.bind("float/h", "float_move", { dx = -0.05 })
+rex.bind("float/l", "float_move", { dx = 0.05 })
+rex.bind("float/k", "float_move", { dy = -0.05 })
+rex.bind("float/j", "float_move", { dy = 0.05 })
+rex.bind("float/shift+h", "float_resize", { dw = -0.05 })
+rex.bind("float/shift+l", "float_resize", { dw = 0.05 })
+rex.bind("float/shift+k", "float_resize", { dh = -0.05 })
+rex.bind("float/shift+j", "float_resize", { dh = 0.05 })
+rex.bind("float/c", "float_center")
