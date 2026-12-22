@@ -43,7 +43,7 @@ rex.bind("ctrl+a>-", "pane.resize", { amount = 7, direction = "down" }) -- :48
 rex.bind("ctrl+a>=", "pane.resize", { amount = 7, direction = "up" }) -- :49
 rex.bind("ctrl+a>c", "pane_close_or_tab") -- :53 bind c kill-pane (last pane closes the tab, as in tmux)
 rex.bind("ctrl+a>x", "pane.move", { direction = "down" }) -- :54
-rex.bind("ctrl+a>shift+s", "session.switch") -- :55
+rex.bind("ctrl+a>o", "session.switch") -- :55 bind S choose-session (moved to o, as tmux-sessionx's @sessionx-bind)
 rex.bind("ctrl+a>shift+r", "client.config.reload") -- :58
 
 -- Repeat mode for tmux `bind -r` (enter with ^a ctrl+r, leave with enter or escape)
@@ -222,7 +222,7 @@ local help = {
   { "Tabs",       "ctrl+a ctrl+c",        "New tab" },
   { "Tabs",       "ctrl+a H / L",         "Previous / next tab" },
   { "Tabs",       "ctrl+a r",             "Rename tab" },
-  { "Sessions",   "ctrl+a S",             "Change session" },
+  { "Sessions",   "ctrl+a o",             "Change session" },
   { "Sessions",   "ctrl+a \"",            "Change session" },
   { "Floating",   "ctrl+a t",             "New floating pane" },
   { "Floating",   "ctrl+a f",             "Float pane, or put a floating pane back" },
